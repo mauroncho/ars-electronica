@@ -16,7 +16,7 @@ export type OpportunityTypeGroup =
   | 'Comisiones'
   | 'Educación';
 
-export type ApplicationFeeType = 'free' | 'paid';
+export type ApplicationFeeType = 'free' | 'paid' | 'unknown';
 
 export type FilterCategoryId = 'tags' | 'types' | 'fees' | 'locations' | 'for';
 
@@ -43,6 +43,7 @@ export interface Opportunity {
   programmeAndApplication: string[];
   externalUrl: string;
   sourceUrl: string;
+  sourceName?: string;
 }
 
 export interface FilterConfig {

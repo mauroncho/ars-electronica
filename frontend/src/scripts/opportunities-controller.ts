@@ -83,7 +83,14 @@ export function initOpportunitiesPage(): void {
   const drawerWho = document.querySelector<HTMLElement>('[data-drawer-who]');
   const drawerFunding = document.querySelector<HTMLElement>('[data-drawer-funding]');
   const drawerProgramme = document.querySelector<HTMLElement>('[data-drawer-programme]');
+  const drawerSections = document.querySelector<HTMLElement>('[data-drawer-sections]');
+  const drawerSectionWho = document.querySelector<HTMLElement>('[data-drawer-section-who]');
+  const drawerSectionFunding = document.querySelector<HTMLElement>('[data-drawer-section-funding]');
+  const drawerSectionProgramme = document.querySelector<HTMLElement>(
+    '[data-drawer-section-programme]'
+  );
   const drawerTags = document.querySelector<HTMLElement>('[data-drawer-tags]');
+  const drawerSource = document.querySelector<HTMLAnchorElement>('[data-drawer-source]');
   const drawerApply = document.querySelector<HTMLAnchorElement>('[data-drawer-apply]');
 
   let lastFocusedElement: HTMLElement | null = null;
@@ -204,6 +211,9 @@ export function initOpportunitiesPage(): void {
       const sortedRows = [...rows].sort((a, b) => {
         const dateA = a.dataset.deadline ?? '';
         const dateB = b.dataset.deadline ?? '';
+        if (!dateA && !dateB) return 0;
+        if (!dateA) return 1;
+        if (!dateB) return -1;
         return state.sortDirection === 'asc'
           ? dateA.localeCompare(dateB)
           : dateB.localeCompare(dateA);
@@ -316,10 +326,22 @@ export function initOpportunitiesPage(): void {
     renderArrowList(drawerFunding, opportunity.fundingAndCosts);
     renderArrowList(drawerProgramme, opportunity.programmeAndApplication);
 
+    const hasWho = opportunity.whoCanApply.length > 0;
+    const hasFunding = opportunity.fundingAndCosts.length > 0;
+    const hasProgramme = opportunity.programmeAndApplication.length > 0;
+    if (drawerSectionWho) drawerSectionWho.hidden = !hasWho;
+    if (drawerSectionFunding) drawerSectionFunding.hidden = !hasFunding;
+    if (drawerSectionProgramme) drawerSectionProgramme.hidden = !hasProgramme;
+    if (drawerSections) drawerSections.hidden = !(hasWho || hasFunding || hasProgramme);
+
     if (drawerTags) {
       drawerTags.innerHTML = '';
       const tagLabels = Array.from(
-        new Set([opportunity.type, opportunity.country, ...opportunity.categories.slice(0, 3)])
+        new Set(
+          [opportunity.type, opportunity.country, ...opportunity.categories.slice(0, 3)].filter(
+            (label) => Boolean(label) && label !== 'Sin especificar'
+          )
+        )
       );
       tagLabels.forEach((tagText) => {
         const tag = document.createElement('span');
@@ -329,8 +351,15 @@ export function initOpportunitiesPage(): void {
       });
     }
 
+    if (drawerSource) {
+      drawerSource.href = opportunity.sourceUrl;
+      drawerSource.textContent = opportunity.sourceName
+        ? `Ver en ${opportunity.sourceName} \u2197`
+        : 'Fuente original \u2197';
+    }
+
     if (drawerApply) {
-      drawerApply.href = opportunity.externalUrl;
+      drawerApply.href = opportunity.externalUrl || opportunity.sourceUrl;
     }
 
     drawer.hidden = false;

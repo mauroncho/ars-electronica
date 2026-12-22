@@ -63,18 +63,18 @@
         <p data-drawer-description></p>
       </div>
 
-      <div class="drawer-sections">
-        <section class="detail-section">
+      <div class="drawer-sections" data-drawer-sections>
+        <section class="detail-section" data-drawer-section-who>
           <h3 class="detail-heading">Quiénes pueden postular</h3>
           <ul class="detail-list" data-drawer-who></ul>
         </section>
 
-        <section class="detail-section">
+        <section class="detail-section" data-drawer-section-funding>
           <h3 class="detail-heading">Financiamiento y costos</h3>
           <ul class="detail-list" data-drawer-funding></ul>
         </section>
 
-        <section class="detail-section">
+        <section class="detail-section" data-drawer-section-programme>
           <h3 class="detail-heading">Programa y postulación</h3>
           <ul class="detail-list" data-drawer-programme></ul>
         </section>
@@ -83,16 +83,28 @@
       <footer class="drawer-footer">
         <div class="drawer-tags" data-drawer-tags></div>
 
-        <a
-          href="#"
-          class="apply-cta"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-drawer-apply
-        >
-          <span>Postular</span>
-          <span aria-hidden="true">&#8599;</span>
-        </a>
+        <div class="drawer-actions">
+          <a
+            href="#"
+            class="source-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-drawer-source
+          >
+            Fuente original &#8599;
+          </a>
+
+          <a
+            href="#"
+            class="apply-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-drawer-apply
+          >
+            <span>Postular</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
       </footer>
     </div>
   </aside>
@@ -204,6 +216,12 @@
     font-size: var(--fs-lead);
     line-height: 1.7;
     color: var(--color-fg);
+    white-space: pre-line;
+  }
+
+  .drawer-sections[hidden],
+  .detail-section[hidden] {
+    display: none;
   }
 
   .drawer-sections {
@@ -272,6 +290,25 @@
     font-size: var(--fs-tag);
     text-transform: uppercase;
     letter-spacing: 0.18em;
+    color: var(--color-fg);
+  }
+
+  .drawer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .source-link {
+    font-size: var(--fs-control);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-text-muted);
+    transition: color 0.15s ease;
+  }
+
+  .source-link:hover {
     color: var(--color-fg);
   }
 

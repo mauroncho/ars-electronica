@@ -45,9 +45,15 @@ const feeFilterValue = getFeeFilterLabel(opportunity.feeType);
   </div>
 
   <div class="col-deadline">
-    <time datetime={opportunity.deadline} class="opp-deadline-date">
-      {shortDeadline}
-    </time>
+    {
+      opportunity.deadline ? (
+        <time datetime={opportunity.deadline} class="opp-deadline-date">
+          {shortDeadline}
+        </time>
+      ) : (
+        <span class="opp-deadline-date">{shortDeadline}</span>
+      )
+    }
     <span class="mobile-countdown" data-deadline-countdown={opportunity.deadline}></span>
   </div>
 

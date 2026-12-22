@@ -16,8 +16,16 @@ interface Props {
 
 const { opportunity } = Astro.props;
 const tagLabels = Array.from(
-  new Set([opportunity.type, opportunity.country, ...opportunity.categories.slice(0, 3)])
+  new Set(
+    [opportunity.type, opportunity.country, ...opportunity.categories.slice(0, 3)].filter(
+      (label) => Boolean(label) && label !== 'Sin especificar'
+    )
+  )
 );
+const hasDetailSections =
+  opportunity.whoCanApply.length > 0 ||
+  opportunity.fundingAndCosts.length > 0 ||
+  opportunity.programmeAndApplication.length > 0;
 ---
 
 <BaseLayout
@@ -57,109 +65,125 @@ const tagLabels = Array.from(
         <p>{opportunity.description}</p>
       </div>
 
-      <div class="detail-sections">
-        <section class="detail-section">
-          <h2 class="detail-heading">Quiénes pueden postular</h2>
-          <ul class="detail-list">
-            {
-              opportunity.whoCanApply.map((item) => (
-                <li class="detail-list-item">
-                  <svg
-                    class="detail-arrow"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 12 12"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M1.5 6H10.5M10.5 6L6.75 2.25M10.5 6L6.75 9.75"
-                      stroke="currentColor"
-                      stroke-width="1.25"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <span>{item}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </section>
+      {
+        hasDetailSections && (
+          <div class="detail-sections">
+            {opportunity.whoCanApply.length > 0 && (
+              <section class="detail-section">
+                <h2 class="detail-heading">Quiénes pueden postular</h2>
+                <ul class="detail-list">
+                  {opportunity.whoCanApply.map((item) => (
+                    <li class="detail-list-item">
+                      <svg
+                        class="detail-arrow"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M1.5 6H10.5M10.5 6L6.75 2.25M10.5 6L6.75 9.75"
+                          stroke="currentColor"
+                          stroke-width="1.25"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-        <section class="detail-section">
-          <h2 class="detail-heading">Financiamiento y costos</h2>
-          <ul class="detail-list">
-            {
-              opportunity.fundingAndCosts.map((item) => (
-                <li class="detail-list-item">
-                  <svg
-                    class="detail-arrow"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 12 12"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M1.5 6H10.5M10.5 6L6.75 2.25M10.5 6L6.75 9.75"
-                      stroke="currentColor"
-                      stroke-width="1.25"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <span>{item}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </section>
+            {opportunity.fundingAndCosts.length > 0 && (
+              <section class="detail-section">
+                <h2 class="detail-heading">Financiamiento y costos</h2>
+                <ul class="detail-list">
+                  {opportunity.fundingAndCosts.map((item) => (
+                    <li class="detail-list-item">
+                      <svg
+                        class="detail-arrow"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M1.5 6H10.5M10.5 6L6.75 2.25M10.5 6L6.75 9.75"
+                          stroke="currentColor"
+                          stroke-width="1.25"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-        <section class="detail-section">
-          <h2 class="detail-heading">Programa y postulación</h2>
-          <ul class="detail-list">
-            {
-              opportunity.programmeAndApplication.map((item) => (
-                <li class="detail-list-item">
-                  <svg
-                    class="detail-arrow"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 12 12"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M1.5 6H10.5M10.5 6L6.75 2.25M10.5 6L6.75 9.75"
-                      stroke="currentColor"
-                      stroke-width="1.25"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <span>{item}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </section>
-      </div>
+            {opportunity.programmeAndApplication.length > 0 && (
+              <section class="detail-section">
+                <h2 class="detail-heading">Programa y postulación</h2>
+                <ul class="detail-list">
+                  {opportunity.programmeAndApplication.map((item) => (
+                    <li class="detail-list-item">
+                      <svg
+                        class="detail-arrow"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M1.5 6H10.5M10.5 6L6.75 2.25M10.5 6L6.75 9.75"
+                          stroke="currentColor"
+                          stroke-width="1.25"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+        )
+      }
 
       <footer class="detail-footer">
         <div class="detail-tags">
           {tagLabels.map((tag) => <span class="detail-tag">{tag}</span>)}
         </div>
 
-        <a
-          href={opportunity.externalUrl}
-          class="apply-cta"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>Postular</span>
-          <span aria-hidden="true">&#8599;</span>
-        </a>
+        <div class="detail-actions">
+          <a
+            href={opportunity.sourceUrl}
+            class="source-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {opportunity.sourceName ? `Ver en ${opportunity.sourceName}` : 'Fuente original'}{' '}
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+
+          <a
+            href={opportunity.externalUrl || opportunity.sourceUrl}
+            class="apply-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Postular</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
       </footer>
     </div>
   </main>
@@ -242,6 +266,7 @@ const tagLabels = Array.from(
     font-size: var(--fs-lead);
     line-height: 1.7;
     color: var(--color-fg);
+    white-space: pre-line;
   }
 
   .detail-sections {
@@ -310,6 +335,25 @@ const tagLabels = Array.from(
     font-size: var(--fs-tag);
     text-transform: uppercase;
     letter-spacing: 0.18em;
+    color: var(--color-fg);
+  }
+
+  .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .source-link {
+    font-size: var(--fs-control);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-text-muted);
+    transition: color 0.15s ease;
+  }
+
+  .source-link:hover {
     color: var(--color-fg);
   }
 
