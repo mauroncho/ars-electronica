@@ -208,7 +208,9 @@ export function initOpportunitiesPage(): void {
           ? dateA.localeCompare(dateB)
           : dateB.localeCompare(dateA);
       });
-      sortedRows.forEach((row) => listContainer.appendChild(row));
+      sortedRows.forEach((row) => {
+        listContainer.appendChild(row);
+      });
     }
 
     if (emptyState) {
@@ -397,7 +399,9 @@ export function initOpportunitiesPage(): void {
 
   // Event listeners: Mobile filter sheet
   openMobileFiltersBtn?.addEventListener('click', openMobileSheet);
-  closeMobileFiltersBtns.forEach((btn) => btn.addEventListener('click', closeMobileSheet));
+  closeMobileFiltersBtns.forEach((btn) => {
+    btn.addEventListener('click', closeMobileSheet);
+  });
 
   mobileOptions.forEach((btn) => {
     btn.addEventListener('click', () => {
