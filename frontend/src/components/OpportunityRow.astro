@@ -1,0 +1,252 @@
+---
+import { formatDeadlineShort, getFeeFilterLabel } from '../data/opportunities';
+import type { Opportunity } from '../types/opportunity';
+
+interface Props {
+  opportunity: Opportunity;
+}
+
+const { opportunity } = Astro.props;
+const shortDeadline = formatDeadlineShort(opportunity.deadline);
+const feeFilterValue = getFeeFilterLabel(opportunity.feeType);
+---
+
+<article
+  class="opp-row"
+  role="button"
+  tabindex="0"
+  aria-label={`Ver detalle de ${opportunity.title}`}
+  data-opportunity-row
+  data-slug={opportunity.slug}
+  data-type={opportunity.typeGroup}
+  data-fee={feeFilterValue}
+  data-country={opportunity.country}
+  data-deadline={opportunity.deadline}
+  data-categories={JSON.stringify(opportunity.categories)}
+  data-audiences={JSON.stringify(opportunity.audiences)}
+>
+  <p class="mobile-type-eyebrow">{opportunity.type}</p>
+
+  <div class="col-opportunity">
+    <h2 class="opp-title">
+      <a
+        href={`/opportunities/${opportunity.slug}`}
+        class="opp-title-link"
+        data-open-drawer={opportunity.slug}
+      >
+        {opportunity.title}
+      </a>
+    </h2>
+    <p class="opp-org">{opportunity.organization}</p>
+  </div>
+
+  <div class="col-type">
+    <span>{opportunity.type}</span>
+  </div>
+
+  <div class="col-deadline">
+    <time datetime={opportunity.deadline} class="opp-deadline-date">
+      {shortDeadline}
+    </time>
+    <span class="mobile-countdown" data-deadline-countdown={opportunity.deadline}></span>
+  </div>
+
+  <div class="col-location">
+    <span>{opportunity.location}</span>
+  </div>
+
+  <div class="col-for">
+    <span>{opportunity.forSummary}</span>
+  </div>
+
+  <div class="col-fees">
+    <span class="fee-badge">{opportunity.feeBadge}</span>
+  </div>
+</article>
+
+<style>
+  .opp-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'eyebrow eyebrow'
+      'title title'
+      'fees deadline';
+    align-items: end;
+    row-gap: 0.75rem;
+    column-gap: 1rem;
+    padding: 1.5rem 0.5rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .opp-row[hidden] {
+    display: none;
+  }
+
+  .opp-row:hover {
+    background-color: var(--color-surface-hover);
+  }
+
+  .mobile-type-eyebrow {
+    grid-area: eyebrow;
+    font-size: var(--fs-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--color-text-muted);
+  }
+
+  .col-opportunity {
+    grid-area: title;
+    min-width: 0;
+  }
+
+  .opp-title {
+    font-size: var(--fs-row-title-mobile);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--color-text-primary);
+    overflow-wrap: break-word;
+  }
+
+  .opp-title-link {
+    display: inline;
+    transition: opacity 0.2s ease;
+  }
+
+  .opp-row:hover .opp-title-link {
+    opacity: 0.7;
+  }
+
+  .opp-org {
+    display: none;
+  }
+
+  .col-type,
+  .col-location,
+  .col-for {
+    display: none;
+  }
+
+  .col-fees {
+    grid-area: fees;
+    display: flex;
+    align-items: center;
+  }
+
+  .fee-badge {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-fg);
+    border-radius: var(--radius-md);
+    padding: 0.28rem 0.625rem;
+    font-size: var(--fs-eyebrow);
+    font-weight: 500;
+    line-height: 1.25;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-fg);
+  }
+
+  .col-deadline {
+    grid-area: deadline;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .opp-deadline-date {
+    font-size: var(--fs-meta);
+    color: var(--color-text-strong);
+    white-space: nowrap;
+  }
+
+  .mobile-countdown {
+    margin-top: 0.2rem;
+    font-size: var(--fs-micro);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-text-faint);
+  }
+
+  @media (min-width: 768px) {
+    .opp-row {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 2.4fr)
+        125px
+        110px
+        minmax(0, 1.1fr)
+        minmax(0, 1.3fr)
+        170px;
+      grid-template-areas: none;
+      align-items: center;
+      column-gap: 1.5rem;
+      row-gap: 0;
+      padding: 1.5rem 1rem;
+    }
+
+    .mobile-type-eyebrow,
+    .mobile-countdown {
+      display: none;
+    }
+
+    .col-opportunity,
+    .col-type,
+    .col-deadline,
+    .col-location,
+    .col-for,
+    .col-fees {
+      grid-area: auto;
+      min-width: 0;
+    }
+
+    .opp-title {
+      font-size: var(--fs-row-title-desktop);
+      line-height: 1.04;
+    }
+
+    .opp-org {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: var(--fs-eyebrow);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--color-text-muted);
+    }
+
+    .col-type {
+      display: block;
+      font-size: var(--fs-meta);
+      color: var(--color-text-secondary);
+    }
+
+    .col-deadline {
+      display: block;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .col-location {
+      display: block;
+      font-size: var(--fs-meta);
+      line-height: 1.38;
+      color: var(--color-text-secondary);
+    }
+
+    .col-for {
+      display: block;
+      font-size: var(--fs-meta);
+      line-height: 1.38;
+      color: var(--color-text-muted);
+    }
+
+    .col-fees {
+      display: flex;
+      justify-content: flex-start;
+    }
+  }
+</style>

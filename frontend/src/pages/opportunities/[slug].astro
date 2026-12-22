@@ -1,0 +1,352 @@
+---
+import { OPPORTUNITIES } from '../../data/opportunities';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Opportunity } from '../../types/opportunity';
+
+export function getStaticPaths() {
+  return OPPORTUNITIES.map((opportunity) => ({
+    params: { slug: opportunity.slug },
+    props: { opportunity }
+  }));
+}
+
+interface Props {
+  opportunity: Opportunity;
+}
+
+const { opportunity } = Astro.props;
+const tagLabels = Array.from(
+  new Set([opportunity.type, opportunity.country, ...opportunity.categories.slice(0, 3)])
+);
+---
+
+<BaseLayout
+  title={opportunity.title}
+  description={opportunity.description}
+  canonicalPath={`/opportunities/${opportunity.slug}`}
+>
+  <main class="detail-page">
+    <div class="detail-container">
+      <div class="detail-top-bar">
+        <p class="detail-org">{opportunity.organization}</p>
+        <a href="/" class="back-link">&larr; Volver a oportunidades</a>
+      </div>
+
+      <h1 class="detail-title">{opportunity.title}</h1>
+
+      <dl class="detail-meta-grid">
+        <div>
+          <dt class="meta-label">Cierre</dt>
+          <dd class="meta-value">{opportunity.deadlineDetail}</dd>
+        </div>
+        <div>
+          <dt class="meta-label">Ubicación</dt>
+          <dd class="meta-value">{opportunity.location}</dd>
+        </div>
+        <div>
+          <dt class="meta-label">Arancel de postulación</dt>
+          <dd class="meta-value">{opportunity.feeDetail}</dd>
+        </div>
+        <div>
+          <dt class="meta-label">Dirigido a</dt>
+          <dd class="meta-value">{opportunity.forSummary}</dd>
+        </div>
+      </dl>
+
+      <div class="detail-lead">
+        <p>{opportunity.description}</p>
+      </div>
+
+      <div class="detail-sections">
+        <section class="detail-section">
+          <h2 class="detail-heading">Quiénes pueden postular</h2>
+          <ul class="detail-list">
+            {
+              opportunity.whoCanApply.map((item) => (
+                <li class="detail-list-item">
+                  <svg
+                    class="detail-arrow"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1.5 6H10.5M10.5 6L6.75 2.25M10.5 6L6.75 9.75"
+                      stroke="currentColor"
+                      stroke-width="1.25"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="detail-heading">Financiamiento y costos</h2>
+          <ul class="detail-list">
+            {
+              opportunity.fundingAndCosts.map((item) => (
+                <li class="detail-list-item">
+                  <svg
+                    class="detail-arrow"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1.5 6H10.5M10.5 6L6.75 2.25M10.5 6L6.75 9.75"
+                      stroke="currentColor"
+                      stroke-width="1.25"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="detail-heading">Programa y postulación</h2>
+          <ul class="detail-list">
+            {
+              opportunity.programmeAndApplication.map((item) => (
+                <li class="detail-list-item">
+                  <svg
+                    class="detail-arrow"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1.5 6H10.5M10.5 6L6.75 2.25M10.5 6L6.75 9.75"
+                      stroke="currentColor"
+                      stroke-width="1.25"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+
+      <footer class="detail-footer">
+        <div class="detail-tags">
+          {tagLabels.map((tag) => <span class="detail-tag">{tag}</span>)}
+        </div>
+
+        <a
+          href={opportunity.externalUrl}
+          class="apply-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Postular</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      </footer>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .detail-page {
+    width: 100%;
+    padding: 1.5rem var(--page-padding-x-mobile) 5rem;
+  }
+
+  .detail-container {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .detail-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .detail-org {
+    font-size: var(--fs-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-text-muted);
+  }
+
+  .back-link {
+    font-size: var(--fs-control);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-text-muted);
+    transition: color 0.15s ease;
+  }
+
+  .back-link:hover {
+    color: var(--color-fg);
+  }
+
+  .detail-title {
+    max-width: 760px;
+    font-size: var(--fs-drawer-title-mobile);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--color-fg);
+    overflow-wrap: break-word;
+  }
+
+  .detail-meta-grid {
+    margin: 2.5rem 0;
+    padding: 1.5rem 0;
+    border-block: 1px solid var(--color-border-strong);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .meta-label {
+    margin-bottom: 0.5rem;
+    font-size: var(--fs-micro);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-text-muted);
+  }
+
+  .meta-value {
+    font-size: var(--fs-meta);
+    line-height: 1.45;
+    color: var(--color-fg);
+  }
+
+  .detail-lead {
+    max-width: 720px;
+    font-size: var(--fs-lead);
+    line-height: 1.7;
+    color: var(--color-fg);
+  }
+
+  .detail-sections {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .detail-section {
+    border-top: 1px solid var(--color-border-strong);
+    padding-top: 1.25rem;
+  }
+
+  .detail-heading {
+    margin-bottom: 1.25rem;
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-fg);
+  }
+
+  .detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-size: var(--fs-meta);
+    line-height: 1.55;
+    color: var(--color-fg);
+  }
+
+  .detail-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .detail-arrow {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .detail-footer {
+    margin-top: 3.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .detail-tag {
+    border: 1px solid var(--color-border-strong);
+    padding: 0.375rem 0.625rem;
+    font-size: var(--fs-tag);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-fg);
+  }
+
+  .apply-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-fg);
+    background-color: transparent;
+    padding: 1rem 2rem;
+    font-size: var(--fs-control);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--color-fg);
+    transition: opacity 0.15s ease;
+  }
+
+  .apply-cta:hover {
+    opacity: 0.55;
+  }
+
+  @media (min-width: 768px) {
+    .detail-page {
+      padding: 2.5rem var(--page-padding-x-tablet) 6rem;
+    }
+
+    .detail-title {
+      font-size: var(--fs-drawer-title-desktop);
+    }
+
+    .detail-meta-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .detail-sections {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

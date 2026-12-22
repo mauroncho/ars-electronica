@@ -1,0 +1,336 @@
+---
+---
+
+<div
+  id="opportunity-drawer"
+  class="drawer-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="drawer-title"
+  data-drawer
+  hidden
+>
+  <button
+    type="button"
+    class="drawer-backdrop"
+    data-drawer-close
+    aria-label="Cerrar panel de oportunidad"
+  ></button>
+
+  <aside class="drawer-panel" data-drawer-panel tabindex="-1">
+    <div class="drawer-content">
+      <div class="drawer-top-bar">
+        <p class="drawer-org" data-drawer-org></p>
+        <button
+          type="button"
+          class="drawer-close-btn"
+          data-drawer-close
+          aria-label="Cerrar detalle"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M4.5 4.5L15.5 15.5M15.5 4.5L4.5 15.5"
+              stroke="currentColor"
+              stroke-width="1.25"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <h2 id="drawer-title" class="drawer-title" data-drawer-title></h2>
+
+      <dl class="drawer-meta-grid">
+        <div class="meta-item">
+          <dt class="meta-label">Cierre</dt>
+          <dd class="meta-value" data-drawer-deadline></dd>
+        </div>
+        <div class="meta-item">
+          <dt class="meta-label">Ubicación</dt>
+          <dd class="meta-value" data-drawer-location></dd>
+        </div>
+        <div class="meta-item">
+          <dt class="meta-label">Arancel de postulación</dt>
+          <dd class="meta-value" data-drawer-fee></dd>
+        </div>
+        <div class="meta-item">
+          <dt class="meta-label">Dirigido a</dt>
+          <dd class="meta-value" data-drawer-for></dd>
+        </div>
+      </dl>
+
+      <div class="drawer-lead">
+        <p data-drawer-description></p>
+      </div>
+
+      <div class="drawer-sections">
+        <section class="detail-section">
+          <h3 class="detail-heading">Quiénes pueden postular</h3>
+          <ul class="detail-list" data-drawer-who></ul>
+        </section>
+
+        <section class="detail-section">
+          <h3 class="detail-heading">Financiamiento y costos</h3>
+          <ul class="detail-list" data-drawer-funding></ul>
+        </section>
+
+        <section class="detail-section">
+          <h3 class="detail-heading">Programa y postulación</h3>
+          <ul class="detail-list" data-drawer-programme></ul>
+        </section>
+      </div>
+
+      <footer class="drawer-footer">
+        <div class="drawer-tags" data-drawer-tags></div>
+
+        <a
+          href="#"
+          class="apply-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-drawer-apply
+        >
+          <span>Postular</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      </footer>
+    </div>
+  </aside>
+</div>
+
+<style>
+  .drawer-overlay {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    top: var(--header-height);
+    z-index: var(--z-drawer);
+  }
+
+  .drawer-overlay[hidden] {
+    display: none;
+  }
+
+  .drawer-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-backdrop);
+  }
+
+  .drawer-panel {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    max-height: calc(100vh - var(--header-height));
+    width: 100%;
+    overflow-y: auto;
+    background-color: var(--color-bg);
+    box-shadow: var(--shadow-drawer-mobile);
+    outline: none;
+  }
+
+  .drawer-content {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 5rem;
+  }
+
+  .drawer-top-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .drawer-org {
+    padding-top: 0.5rem;
+    font-size: var(--fs-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-text-muted);
+  }
+
+  .drawer-close-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-fg);
+    transition: opacity 0.15s ease;
+  }
+
+  .drawer-close-btn:hover {
+    opacity: 0.5;
+  }
+
+  .drawer-title {
+    max-width: 760px;
+    font-size: var(--fs-drawer-title-mobile);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--color-fg);
+    overflow-wrap: break-word;
+  }
+
+  .drawer-meta-grid {
+    margin: 2.5rem 0;
+    padding: 1.5rem 0;
+    border-block: 1px solid var(--color-border-strong);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .meta-label {
+    margin-bottom: 0.5rem;
+    font-size: var(--fs-micro);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-text-muted);
+  }
+
+  .meta-value {
+    font-size: var(--fs-meta);
+    line-height: 1.45;
+    color: var(--color-fg);
+  }
+
+  .drawer-lead {
+    max-width: 720px;
+    font-size: var(--fs-lead);
+    line-height: 1.7;
+    color: var(--color-fg);
+  }
+
+  .drawer-sections {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .detail-section {
+    border-top: 1px solid var(--color-border-strong);
+    padding-top: 1.25rem;
+  }
+
+  .detail-heading {
+    margin-bottom: 1.25rem;
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-fg);
+  }
+
+  .detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-size: var(--fs-meta);
+    line-height: 1.55;
+    color: var(--color-fg);
+  }
+
+  .detail-list :global(.detail-list-item) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .detail-list :global(.detail-arrow) {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .drawer-footer {
+    margin-top: 3.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .drawer-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .drawer-tags :global(.drawer-tag) {
+    border: 1px solid var(--color-border-strong);
+    padding: 0.375rem 0.625rem;
+    font-size: var(--fs-tag);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-fg);
+  }
+
+  .apply-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-fg);
+    background-color: transparent;
+    padding: 1rem 2rem;
+    font-size: var(--fs-control);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--color-fg);
+    transition: opacity 0.15s ease;
+  }
+
+  .apply-cta:hover {
+    opacity: 0.55;
+  }
+
+  @media (min-width: 768px) {
+    .drawer-panel {
+      inset-block: 0;
+      right: 0;
+      left: auto;
+      max-height: none;
+      width: 72vw;
+      box-shadow: var(--shadow-drawer-desktop);
+    }
+
+    .drawer-content {
+      padding: 2.5rem 2.5rem 5rem;
+    }
+
+    .drawer-title {
+      font-size: var(--fs-drawer-title-desktop);
+    }
+
+    .drawer-meta-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .drawer-sections {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2.5rem;
+      row-gap: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .drawer-panel {
+      width: 62vw;
+      max-width: 1050px;
+    }
+
+    .drawer-content {
+      padding: 2.5rem 3.5rem 5rem;
+    }
+  }
+</style>

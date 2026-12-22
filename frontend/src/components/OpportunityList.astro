@@ -1,0 +1,157 @@
+---
+import type { Opportunity } from '../types/opportunity';
+import OpportunityRow from './OpportunityRow.astro';
+
+interface Props {
+  opportunities: Opportunity[];
+}
+
+const { opportunities } = Astro.props;
+---
+
+<section class="opportunities-table-section" aria-label="Listado de oportunidades">
+  <div class="table-header" role="row">
+    <span class="th-cell th-opportunity">
+      Oportunidad
+      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path
+          d="M2.5 4.5L6 8L9.5 4.5"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+    <span class="th-cell">Tipo</span>
+    <button
+      type="button"
+      class="th-cell th-sort-btn"
+      data-sort-deadline
+      aria-label="Ordenar por cierre descendente"
+    >
+      Cierre
+      <svg
+        class="sort-chevron"
+        width="10"
+        height="10"
+        viewBox="0 0 12 12"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M2.5 4.5L6 8L9.5 4.5"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <span class="th-cell">Ubicación</span>
+    <span class="th-cell">Dirigido a</span>
+    <span class="th-cell">Arancel</span>
+  </div>
+
+  <div class="opportunities-list" data-opportunities-list>
+    {opportunities.map((opportunity) => <OpportunityRow opportunity={opportunity} />)}
+  </div>
+
+  <div class="empty-state" data-empty-state hidden>
+    <p class="empty-message">No hay oportunidades que coincidan con los filtros seleccionados.</p>
+    <button type="button" class="empty-reset-btn" data-clear-all-filters>
+      Limpiar filtros
+    </button>
+  </div>
+</section>
+
+<style>
+  .opportunities-table-section {
+    margin-top: 0.75rem;
+  }
+
+  .table-header {
+    display: none;
+  }
+
+  .empty-state {
+    padding: 4rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .empty-state[hidden] {
+    display: none;
+  }
+
+  .empty-message {
+    font-size: var(--fs-lead);
+    color: var(--color-text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .empty-reset-btn {
+    border: 1px solid var(--color-fg);
+    padding: 0.625rem 1.25rem;
+    font-size: var(--fs-control);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-fg);
+    transition: opacity 0.15s ease;
+  }
+
+  .empty-reset-btn:hover {
+    opacity: 0.6;
+  }
+
+  @media (min-width: 768px) {
+    .opportunities-table-section {
+      margin-top: 1rem;
+    }
+
+    .table-header {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 2.4fr)
+        125px
+        110px
+        minmax(0, 1.1fr)
+        minmax(0, 1.3fr)
+        170px;
+      column-gap: 1.5rem;
+      align-items: center;
+      padding: 0.875rem 1rem;
+      background-color: var(--color-surface-subtle);
+      border-block: 1px solid var(--color-border-subtle);
+    }
+
+    .th-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: var(--fs-eyebrow);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--color-text-muted);
+    }
+
+    .th-sort-btn {
+      justify-self: start;
+      transition: color 0.15s ease;
+    }
+
+    .th-sort-btn:hover {
+      color: var(--color-text-primary);
+    }
+
+    .th-sort-btn.is-desc .sort-chevron {
+      transform: rotate(180deg);
+    }
+
+    .sort-chevron {
+      transition: transform 0.15s ease;
+    }
+  }
+</style>
